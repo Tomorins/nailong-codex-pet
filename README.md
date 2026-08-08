@@ -110,6 +110,19 @@ nailong-codex-pet/
 - 爆笑音效通过画面匹配判断动作，改变系统缩放、窗口透明效果或精灵图后，可能需要重新制作匹配帧。
 - Codex 更新后如桌宠未刷新，请彻底退出客户端再重新打开。
 
+## Demiurge 桌宠包
+
+Demiurge 使用独立的声明式 `.demipet` 格式，不依赖 Codex 的固定状态播放器，也不需要通过画面匹配脚本触发音效。动作循环、单次播放、回退状态、事件绑定和音效均写入包内 `pet.json`。
+
+先生成完整精灵图，再构建可在 Demiurge 设置页直接导入的桌宠包：
+
+```powershell
+python tools/build_nailong_spritesheet.py
+python tools/build_demipet.py
+```
+
+成品位于 `output/nailong/nailong-demipet-v1.0.1.demipet`。Codex 原生包和 Demiurge 包可以从同一套素材独立构建，互不覆盖。
+
 ## 权利说明
 
 这是非官方的个人桌宠项目，与“奶龙”相关权利方及 OpenAI 均无隶属、合作、赞助或背书关系。角色形象、名称及相关知识产权归各自权利人所有。公开分发或商业使用前，请自行确认拥有必要授权。详见 [NOTICE.md](./NOTICE.md)。
