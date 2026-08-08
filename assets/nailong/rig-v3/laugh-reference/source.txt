@@ -1,0 +1,2 @@
+video=D:\新建文件夹 (2)\xwechat_files\wxid_e6dcpw6i758822_c577\msg\video\2026-08\5af981c22c944cb9bf62818461958b95.mp4
+frames=0,15,38,64,71,86,96,105

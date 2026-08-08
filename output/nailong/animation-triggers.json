@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "petId": "nailong",
+  "defaultState": "idle",
+  "description": "奶龙桌宠的动作语义与建议触发映射。Codex v2 原生安装只需要 pet.json 和 spritesheet.webp；本文件供自定义运行器或文档参考。",
+  "playback": {
+    "resultMode": "once",
+    "workingMode": "loop",
+    "thinkingMode": "loop",
+    "interactionPriority": "mouse-over",
+    "restoreState": "previous-or-idle"
+  },
+  "audio": {
+    "laugh": {
+      "path": "sound/laugh.wav",
+      "states": ["waving", "jumping"],
+      "mode": "loop-while-visible",
+      "cooldownMs": 150,
+      "exitConfirmationSamples": 3,
+      "targetLoudnessLufs": -19
+    }
+  },
+  "states": {
+    "idle": {"row": 0, "label": "待机"},
+    "running-right": {"row": 1, "label": "向右移动"},
+    "running-left": {"row": 2, "label": "向左移动"},
+    "waving": {"row": 3, "label": "互动爆笑", "visualAction": "belly-laugh", "sound": "laugh"},
+    "jumping": {"row": 4, "label": "完成爆笑", "visualAction": "belly-laugh", "sound": "laugh"},
+    "failed": {"row": 5, "label": "失败沮丧"},
+    "waiting": {"row": 6, "label": "托腮思考"},
+    "running": {"row": 7, "label": "西装敲代码"},
+    "review": {"row": 8, "label": "西装检查并敲代码"}
+  },
+  "events": [
+    {"event": "app_start", "state": "waving", "mode": "once"},
+    {"event": "pet_click", "state": "waving", "mode": "once"},
+    {"event": "task_started", "state": "waiting", "mode": "loop"},
+    {"event": "reasoning", "state": "waiting", "mode": "loop"},
+    {"event": "tool_started", "state": "running", "mode": "loop"},
+    {"event": "review_started", "state": "review", "mode": "loop"},
+    {"event": "user_input_required", "state": "waiting", "mode": "loop"},
+    {"event": "task_failed", "state": "failed", "mode": "once"},
+    {"event": "task_complete", "state": "review", "mode": "loop"},
+    {"event": "mouse_enter", "state": "jumping", "mode": "loop", "priority": "highest"}
+  ]
+}

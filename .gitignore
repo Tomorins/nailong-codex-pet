@@ -1,0 +1,22 @@
+# Operating systems and editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local runtime and diagnostics
+tmp/
+pet-run/
+*.log
+runtime-status.json
+native-loop-patch-backups/
+
+# Generated debug metadata with absolute local paths
+**/rig-debug.json
+**/extraction-manifest.json
